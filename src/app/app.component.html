@@ -1,0 +1,26 @@
+<div class="app-layout">
+
+  <!-- HEADER -->
+  <header id="navbar">
+    <button
+      routerLink="/accueil"
+      routerLinkActive="active"
+      [hidden]="isHidden()"
+    >
+      Accueil
+    </button>
+  </header>
+
+  <!-- CONTENU CENTRAL -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <span class="marquee">
+      Farid Mazari - Jean-Sebastien Salles - Terry Bouleau-Blache - Alizée Ramiara
+    </span>
+  </footer>
+
+</div>

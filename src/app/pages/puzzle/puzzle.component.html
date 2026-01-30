@@ -1,0 +1,139 @@
+<div class="main-container enigme-container" *ngIf="currentPuzzle">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-top">
+      <p class="hero-name">{{ heroName }}</p>
+      <p class="enigme-number">
+        <!-- Puzzle {{ currentQuestion }} / {{ totalQuestions }} -->
+      </p>
+    </div>
+
+    <img
+      *ngIf="parcours?.id"
+      class="enigme-image"
+      [src]="'http://localhost:8080/puzzles/image/'+ currentPuzzle.idParcours + '/' + currentPuzzle.image"
+      alt="Image de l'énigme"
+    >
+
+    <p class="enigme-consigne">
+      {{ currentPuzzle.prompt }}
+    </p>
+  </div>
+
+  <!-- ===== TYPE 1 : QCM ===== -->
+  <div *ngIf="currentPuzzle && currentPuzzle.type === 'qcm'" >
+
+    <form
+      [formGroup]="qcmForm"
+      (ngSubmit)="validerReponse()"
+    >
+      <div class="reponses">
+        <label
+          *ngFor="let reponse of currentPuzzle.choices; let i = index"
+          class="radio-label"
+        >
+          <input
+            type="radio"
+            formControlName="answer"
+            [value]="i + 1"
+          >
+          <span>{{ currentPuzzle.choices[i] }}</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" (click)="abandonner()">Abandon</button>
+        <button
+          type="submit"
+          [disabled]="qcmForm.invalid"
+        >
+          Valider
+        </button>
+      </div>
+    </form>
+
+  </div>
+
+  <div
+    class="window"
+    *ngIf="currentPuzzle && currentPuzzle.type === 'text'"
+  >
+
+    <form [formGroup]="textForm" (ngSubmit)="validerReponse()">
+
+      <div class="input-wrapper">
+        <input
+          type="text"
+          class="text-input"
+          placeholder="Votre réponse ici"
+          formControlName="answer"
+        >
+
+        <div class="error-zone">
+          <p
+            *ngIf="textForm.get('answer')?.touched && textForm.invalid"
+            class="messageInfo"
+          >
+            Veuillez entrer une réponse
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" (click)="abandonner()">Abandon</button>
+        <button
+          type="submit"
+          [disabled]="textForm.invalid"
+        >
+          Valider
+        </button>
+      </div>
+
+    </form>
+  
+  </div>
+<!--Type enigme 3-->
+  <div
+    class="window"
+    *ngIf="currentPuzzle && currentPuzzle.type === 'boolean'"
+  >
+
+    <form [formGroup]="qcmForm" (ngSubmit)="validerReponse()">
+      <div class="input-wrapper">
+        <label class="radio-label">
+          <input type="radio" name="answer" formControlName="answer" [value]="true">
+          <span>Vrai</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="answer" formControlName="answer" [value]="false">
+          <span>Faux</span>
+        </label>
+
+        <div class="error-zone">
+          <p
+            *ngIf="qcmForm.get('answer')?.touched && qcmForm.invalid"
+            class="messageInfo"
+          >Veuillez entrer une réponse</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button (click)="abandonner()">Abandon</button>
+        <button type="submit"
+          [disabled]="qcmForm.invalid"
+        >Valider</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== PROGRESSION ===== 
+  <div class="progress-bar">
+    <div
+      class="progress"
+      [style.width.%]="progress"
+    ></div>
+    -->
+  </div>
+
+

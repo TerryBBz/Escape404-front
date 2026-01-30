@@ -1,0 +1,44 @@
+<div class="pseudo-container">
+  <p>Héros, quel est ton nom ?</p>
+
+  <form [formGroup]="pseudoForm">
+    <div class="input-button">
+
+      <div id ="pseudo-input">
+        <input type="text" formControlName="pseudo" id="pseudo">
+
+        
+        <div  class="error-zone" >
+          <!-- Message pour champ vide pour pseudo-->
+          <p *ngIf="pseudoForm.get('pseudo')?.touched && pseudoForm.get('pseudo')?.errors?.['required']" class="messageInfo">Veuillez entrer un pseudo</p>
+
+          <!-- Message pour pseudo invalide -->
+          <p *ngIf="pseudoForm.get('pseudo')?.touched && pseudoForm.get('pseudo')?.errors?.['pseudoInvalid']" class="messageInfo">Pseudo invalide : 3 à 10 lettres uniquement</p>
+        </div>
+
+      </div>
+
+      <div id="parcours-select">
+      <p>Choisis ton parcours</p>
+      <select formControlName="parcours">
+        <option [ngValue]="null">Sélectionne un parcours...</option>
+        <option *ngFor="let p of parcoursList" [ngValue]="p">
+          {{ p.title }}
+        </option>
+      </select>
+
+      <div class="error-zone">
+        <p *ngIf="pseudoForm.get('parcours')?.value === null" class="messageInfo">
+          Pas de parcours sélectionné
+        </p>
+      </div>
+    </div>
+
+
+      <button type="button" [disabled]="pseudoForm.invalid" (click)="validerPseudo()">
+        Valider
+      </button>
+      
+    </div>
+  </form>
+</div>

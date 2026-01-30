@@ -1,0 +1,20 @@
+<div class="resultats-container">
+  
+  <div *ngIf="user && user.resultat == 'end_win'">
+    <p>Victoire {{heroName}}!</p>
+
+    <p>{{ message }}</p>
+  </div>
+  
+  <div *ngIf="user && user.resultat == 'end_lose'">
+      <p>Défaite {{heroName}}!</p>
+
+      <p>{{ message }}</p>
+  </div>
+
+  <div class="actions">
+    <button routerLink="/puzzle">Rejouer</button>
+    <button routerLink="/pseudo">Parcours</button>
+    <button routerLink="/accueil">Accueil</button>
+  </div>
+</div> 

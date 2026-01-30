@@ -1,0 +1,20 @@
+
+.accueil-container {
+  background-color: rgba(217, 217, 217, 0.05);
+  border: 5px solid #536483;
+  border-radius: 8px;
+
+  max-width: 1300px;
+  min-height: 300px;
+
+  margin: auto;
+  margin-bottom: 30px;
+  padding: 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+} 

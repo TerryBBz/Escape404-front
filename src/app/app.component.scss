@@ -1,0 +1,61 @@
+
+#navbar {
+  background-color: #02000D;
+}
+
+.main-content {
+  flex: 1;
+  background-color: #02000D;
+  padding-top: 1px;
+}
+
+router-outlet {
+  display: block;
+}
+
+button {
+  background-color: #02000D;
+  border: 10px solid #FFCF4A;
+  border-radius: 10px;
+  color: #FFCF4A;
+  padding: 10px 20px;
+  margin: 10px 20px;
+  font-family: 'Martian';
+}
+
+button:hover {
+  background-color: #FFCF4A;
+  color: #02000D;
+  cursor: pointer;
+}
+
+#footer {
+  background-color: #0067A7;
+  color: #02000D;
+  font-family: 'Martian';
+  padding: 5px 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  white-space: nowrap;
+}
+
+#footer .marquee {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 15s linear infinite;
+}
+
+
+#footer .marquee span {
+  display: inline-block;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+} 
